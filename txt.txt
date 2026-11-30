@@ -1,0 +1,114 @@
+ simple_program.c
+#include <stdio.h>
+
+int main() {
+    printf("This is a simple program.\n");
+    return 0;
+}
+ #include <stdio.h>:allows us to use printf() in program.
+ int main(): main function where the program starts.
+ printf(): It prints the message on the screen.
+ \n: It moves to a new line.
+ return 0: It means program finished successfully.
+Output:
+This is a simple program.
+-------------------------------------------------------------
+file1.c and file2.c
+file1.c
+#include <stdio.h>
+
+void hello() {
+    printf("Hello from file1!\n");
+}
+ #include <stdio.h>: Allows us to use printf().
+ void hello(): Creates a function called hello.
+ printf(): Prints a message on the screen.
+ This file contains the function that we will use in another file.
+-------------------------------------------------------------
+file2.c
+void hello();
+
+int main() {
+    hello();
+    return 0;
+}
+ void hello();: Tells the compiler that a function called hello exists in another file.
+ int main(): The program starts from here.
+ hello(): Calls the function from file1.c.
+ return 0: Ends the program successfully.
+ to compile both files by gcc file1.c file2.c -o output_program
+This command combines the two files into one program.
+
+Output:
+Hello from file1!
+--------------------------------------------------------------
+ process_creation.c
+#include <stdio.h>
+#include <unistd.h>
+
+int main() {
+    pid_t pid = fork();
+
+    if (pid == 0) {
+        printf("This is the child process. PID: %d\n", getpid());
+    }
+    else if (pid > 0) {
+        printf("This is the parent process. PID: %d\n", getpid());
+    }
+    else {
+        printf("Fork failed!\n");
+    }
+
+    return 0;
+}
+
+ #include <stdio.h>: Used for printing messages.
+ #include <unistd.h>: Used for the fork() function.
+ pid_t pid: Creates a variable to store the result of fork().
+ fork(): Creates a new process called the child process.
+ if (pid == 0): Checks if the current process is the child.
+ else if (pid > 0): Checks if the current process is the parent.
+ getpid(): Gets the ID of the current process.
+ else: Runs if fork() fails.
+ return 0: Ends the program.
+The main idea:
+
+The fork() function creates two processes:
+ Parent Process: The original process.
+ Child Process: The new process created by fork().
+Each process has its own PID.
+
+Example Output:
+This is the parent process. PID: 6727
+This is the child process. PID: 6728
+
+
+ The output order may change because both processes run independently.
+ Makefile
+Code:
+all:
+gcc process_creation.c -o process_creation
+gcc file1.c file2.c -o output_program
+gcc simple_program.c -o simple_program
+
+clean:
+rm -f process_creation output_program simple_program
+Explanation:
+
+The Makefile helps us compile our programs without writing all the commands every time.
+ all: Runs all the compile commands.
+ gcc: Compiles the C files.
+ -o: Gives a name to the output program.
+ clean: Removes the generated program files.
+ rm -f: Deletes the files without showing an error if they do not exist.
+Commands:make
+Compiles all the programs.
+make clean
+Deletes the generated executable files.
+------------------------------------------------
+2. Job of the Linker
+The Linker is a tool that connects different parts of a program together.
+-------------------------------------------------
+3. Job of the Loader
+The Loader is responsible for preparing the program to run.
+
